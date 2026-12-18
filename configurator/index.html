@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="configurator.css">
   <link rel="stylesheet" href="wizard.css">
   <link rel="stylesheet" href="nkt-shell.css">
+<link rel="stylesheet" href="drawing.css">
 </head>
 <body>
   <header class="site-header">
@@ -47,12 +48,8 @@
         <li class="active"><button type="button" data-step="0"><span>01</span>Компоненты</button></li><li><button type="button" data-step="1" disabled><span>02</span>Параметры</button></li><li><button type="button" data-step="2" disabled><span>03</span>Проверка</button></li>
       </ol>
 
-      <div class="assembly-map" aria-label="Состав кабельной сборки">
-        <button class="assembly-node selected" type="button" data-focus="connectorA"><span class="connector-symbol" id="symbolA">—</span><small>Разъём A</small><strong id="mapA">Не выбран</strong></button>
-        <div class="cable-line"><span></span><em id="mapLength">1,0 м</em></div>
-        <button class="assembly-node" type="button" data-focus="connectorB"><span class="connector-symbol" id="symbolB">—</span><small>Разъём B</small><strong id="mapB">Не выбран</strong></button>
-      </div>
-
+      <div class="assembly-map" id="diagram"></div>
+      
       <div class="config-grid">
         <form class="config-form" id="configForm">
           <div class="step-panel active" data-panel="0">
@@ -60,9 +57,9 @@
             <div class="section-title"><span>01</span><div><h2>Разъём A</h2><p>Со стороны оборудования</p></div></div>
             <div class="field-grid">
               <label>Интерфейс<select id="typeA"><option value="">Выберите</option></select></label>
-              <label>Исполнение<select id="genderA"><option value="male">Вилка</option><option value="female">Розетка</option></select></label>
-              <label>Форма<select id="shapeA"><option value="Прямой">Прямой</option><option value="Угловой">Угловой</option><option value="Панельный">Панельный</option></select></label>
-              <label>Тип монтажа<select id="mountA"><option value="Обжим">Обжим</option><option value="Пайка + обжим">Пайка + обжим</option><option value="Сборка">Сборка</option></select></label>
+              <label>Полярность<select id="genderA"><option value="">Все</option><option value="male">Вилка</option><option value="female">Розетка</option></select></label>
+              <label>Форма<select id="shapeA"><option value="">Все</option><option value="Прямой">Прямой</option><option value="Угловой">Угловой</option><option value="Панельный">Панельный</option></select></label>
+              <label>Тип монтажа<select id="mountA"><option value="">Все</option><option value="Обжим">Обжим</option><option value="Пайка + обжим">Пайка + обжим</option><option value="Сборка">Сборка</option></select></label>
             </div>
             <div class="choice-list" id="listA"></div>
           </section>
@@ -73,7 +70,7 @@
               <label>Тип кабеля<select id="cableType"><option value="">Выберите</option></select></label>
               <label>Рабочая частота, МГц<select id="frequency"><option value="">Выберите</option><option>160</option><option>460</option><option>700</option><option>960</option><option>1800</option><option>2100</option><option>2600</option><option>3500</option><option value="custom">Своё значение</option></select></label>
             </div>
-            <div class="field-grid conditional" id="customFrequencyWrap" hidden><span></span><label>Своё значение, МГц<input id="customFrequency" type="number" min="1" max="100000" placeholder="Введите частоту"></label></div>
+            <div class="field-grid conditional" id="customFrequencyWrap" hidden><span></span><label>Своё значение, МГц<input id="customFrequency" type="number" min="1" max="18000" step="any" placeholder="Введите частоту"></label></div>
             <p class="filter-note" id="frequencyFilterNote">Частота используется как фильтр совместимости кабелей. Диапазоны частот ожидаются от инженеров.</p>
             <div class="choice-list" id="listCable"></div>
             <button class="secondary component-document" id="cableDatasheet" type="button" disabled>Техническое описание кабеля</button>
@@ -83,9 +80,9 @@
             <div class="section-title"><span>03</span><div><h2>Разъём B</h2><p>Со стороны устройства</p></div></div>
             <div class="field-grid">
               <label>Интерфейс<select id="typeB"><option value="">Выберите</option></select></label>
-              <label>Исполнение<select id="genderB"><option value="male">Вилка</option><option value="female">Розетка</option></select></label>
-              <label>Форма<select id="shapeB"><option value="Прямой">Прямой</option><option value="Угловой">Угловой</option><option value="Панельный">Панельный</option></select></label>
-              <label>Тип монтажа<select id="mountB"><option value="Обжим">Обжим</option><option value="Пайка + обжим">Пайка + обжим</option><option value="Сборка">Сборка</option></select></label>
+              <label>Полярность<select id="genderB"><option value="">Все</option><option value="male">Вилка</option><option value="female">Розетка</option></select></label>
+              <label>Форма<select id="shapeB"><option value="">Все</option><option value="Прямой">Прямой</option><option value="Угловой">Угловой</option><option value="Панельный">Панельный</option></select></label>
+              <label>Тип монтажа<select id="mountB"><option value="">Все</option><option value="Обжим">Обжим</option><option value="Пайка + обжим">Пайка + обжим</option><option value="Сборка">Сборка</option></select></label>
             </div>
             <div class="choice-list" id="listB"></div>
           </section>
@@ -94,10 +91,10 @@
           </div>
 
           <div class="step-panel" data-panel="1">
-          <section class="form-section required-block" id="assemblyParameters">
+          <section class="form-section required-block" id="assemblyParameters"><p id="bounds" role="status"></p>
             <div class="section-title"><span>04</span><div><h2>Длина сборки</h2><p>Параметр для изготовления и расчёта</p></div></div>
             <div class="field-grid">
-              <label>Длина сборки<div class="input-pair"><input id="length" type="number" min="0.15" max="100" step="0.1" value="1"><select id="lengthUnit" aria-label="Единица длины"><option value="m">м</option><option value="cm">см</option><option value="mm">мм</option></select></div></label>
+              <label>Длина сборки<div class="input-pair"><input id="length" type="number" min="0.1" max="100" step="any" value="1"><select id="lengthUnit" aria-label="Единица длины"><option value="m">м</option><option value="cm">см</option><option value="mm">мм</option></select></div></label>
             </div>
           </section>
           <section class="form-section">
@@ -124,16 +121,8 @@
               </dl>
             </section>
             <section class="form-section review-section">
-              <div class="section-title"><span>08</span><div><h2>Расчётные характеристики</h2><p>Структура результата для согласования с инженерами</p></div></div>
-              <dl class="calculation-preview">
-                <div><dt>Вносимое ослабление — частота 1</dt><dd>Будет рассчитано</dd></div>
-                <div><dt>Вносимое ослабление — частота 2</dt><dd>Будет рассчитано</dd></div>
-                <div><dt>Вносимое ослабление — частота 3</dt><dd>Будет рассчитано</dd></div>
-                <div><dt>КСВН сборки</dt><dd>Будет рассчитано</dd></div>
-                <div><dt>Фазовый сдвиг</dt><dd>Будет рассчитано</dd></div>
-                <div><dt>Волновое сопротивление</dt><dd>Будет рассчитано</dd></div>
-                <div><dt>Расчётная масса сборки</dt><dd id="reviewWeight">Недостаточно данных</dd></div>
-              </dl>
+              <div class="section-title"><span>08</span><div><h2>Расчётные характеристики</h2><p>Значения рассчитаны для выбранной длины и частоты</p></div></div>
+              <dl class="calculation-preview" id="results"></dl>
               <p class="data-note">Для численных значений требуются утверждённые характеристики компонентов и инженерные формулы.</p>
             </section>
             <section class="form-section review-section">
@@ -146,7 +135,7 @@
 
         <aside class="summary" aria-live="polite">
           <p class="eyebrow">Ваша конфигурация</p>
-          <h2 id="assemblyCode">Сборка не завершена</h2>
+          <h2 id="assemblyCode">Сборка не завершена</h2><small id="draft"></small>
           <div class="status warning" id="status"><i></i><span>Выберите три компонента</span></div>
           <p class="summary-gate" id="summaryGate">Завершите обязательные шаги — действия станут доступны после проверки.</p>
           <dl>
@@ -158,7 +147,7 @@
             <div><dt>Опции</dt><dd id="summaryOptions">—</dd></div>
           </dl>
           <div class="final-actions" id="finalActions" hidden>
-          <div class="price"><span>Стоимость</span><strong id="price">—</strong><small>Уточняется менеджером после проверки конфигурации</small></div>
+          <div class="price"><span>Стоимость</span><strong id="price">—</strong><small>Расчёт по прайсу в евро</small></div>
           <button class="primary" id="addToCart" type="button" disabled>Добавить в корзину</button>
           <button class="secondary" id="printButton" type="button">Скачать спецификацию</button>
           </div>
@@ -174,7 +163,10 @@
 
   <dialog id="cartDialog"><button class="dialog-close" aria-label="Закрыть">×</button><p class="eyebrow">Корзина</p><h2>Конфигурация добавлена</h2><div id="cartContent"></div><button class="primary" type="button" onclick="this.closest('dialog').close()">Продолжить</button></dialog>
   <dialog id="infoDialog"><button class="dialog-close" aria-label="Закрыть">×</button><p class="eyebrow">Документ компонента</p><h2>Техническое описание кабеля</h2><div id="infoContent"></div><button class="primary" type="button" onclick="this.closest('dialog').close()">Закрыть</button></dialog>
-  <script src="catalog-data.js"></script>
-  <script src="configurator.js"></script>
+  <script src="products.js"></script>
+  <script src="drawing.js"></script>
+  <script src="spec.js"></script>
+  <script src="configurator.js?v=11"></script>
 </body>
 </html>
+
