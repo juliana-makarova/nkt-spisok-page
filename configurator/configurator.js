@@ -9,11 +9,66 @@ function cableSupportsFrequency(cable){const f=frequencyValue();return !f||!((ca
 function inGroup(x){
  return x.id==='OPEN'||[state.a,state.b,state.cable].every(y=>!y||y.id==='OPEN'||x.group===y.group)
 }
+// Photos represent product families. Never substitute another polarity or form.
+const photoFiles = [
+  "eupen/43-10-female-straight-assembly.png",
+  "eupen/43-10-male-straight-assembly.png",
+  "eupen/7-16-female-straight-assembly.png",
+  "eupen/7-16-male-straight-assembly.png",
+  "eupen/n-female-straight-assembly.png",
+  "eupen/n-male-right-angle-assembly.png",
+  "eupen/n-male-straight-assembly.png",
+  "hs/43-10-female-straight-assembly.webp",
+  "hs/43-10-male-right-angle-assembly.webp",
+  "hs/43-10-male-straight-assembly.webp",
+  "hs/43-10-male-straight-crimp.webp",
+  "hs/7-16-female-straight-assembly.webp",
+  "hs/7-16-male-right-angle-assembly.webp",
+  "hs/7-16-male-right-angle-solder.webp",
+  "hs/7-16-male-straight-assembly.webp",
+  "hs/7-16-male-straight-crimp.webp",
+  "hs/bnc-female-panel-crimp.webp",
+  "hs/bnc-male-right-angle-solder.webp",
+  "hs/bnc-male-straight-crimp.webp",
+  "hs/n-female-panel-crimp.png",
+  "hs/n-female-straight-assembly.webp",
+  "hs/n-female-straight-crimp.webp",
+  "hs/n-male-right-angle-assembly.webp",
+  "hs/n-male-right-angle-solder.webp",
+  "hs/n-male-straight-assembly.webp",
+  "hs/n-male-straight-crimp.webp",
+  "hs/qma-female-straight-solder.webp",
+  "hs/qma-male-right-angle-solder.webp",
+  "hs/qma-male-straight-solder.webp",
+  "hs/qn-female-panel-solder.webp",
+  "hs/qn-male-right-angle-solder.webp",
+  "hs/qn-male-straight-crimp.webp",
+  "hs/qn-male-straight-solder.webp",
+  "hs/sma-female-straight-crimp.webp",
+  "hs/sma-male-right-angle-solder.webp",
+  "hs/sma-male-straight-crimp.webp",
+  "hs/tnc-female-panel-crimp.webp",
+  "hs/tnc-female-straight-crimp.webp",
+  "hs/tnc-male-right-angle-assembly.webp",
+  "hs/tnc-male-right-angle-solder.webp",
+  "hs/tnc-male-straight-crimp.webp"
+];
+function cardPhoto(x){
+ if(x.id==='OPEN')return '<span class="choice-image" aria-hidden="true">CUT</span>';
+ const maker=x.manufacturer==='Eupen'?'eupen':'hs';
+ const type=x.type.toLowerCase().replace('4.3-10','43-10');
+ const shape={'Прямой':'straight','Угловой':'right-angle','Панельный':'panel'}[x.shape];
+ const mount={'Обжим':'crimp','Пайка + обжим':'solder','Сборка':'assembly'}[x.mount];
+ const prefix=maker+'/'+type+'-'+x.gender+'-'+shape+'-';
+ const file=photoFiles.find(f=>f.startsWith(prefix+mount+'.'))||photoFiles.find(f=>f.startsWith(prefix));
+ if(!file)return '<span class="choice-image" style="display:grid;place-items:center;color:#60728b;font-size:12px">Нет фото</span>';
+ return `<img class="choice-image" loading="lazy" src="../assets/configurator/connectors/${file}" alt="Фото серии ${caption(x)}, ${x.shape.toLowerCase()}" title="Фото серии, детали монтажа могут отличаться">`;
+}
 function renderConnectors(side){
  const p=side.toUpperCase();
  const items=connectors.filter(x=>x.id==='OPEN'?side==='b':inGroup(x)&&['type','gender','shape','mount'].every(key=>!$(key+p).value||$(key+p).value===x[key]));
  if(side==='b')items.unshift(items.pop());
- $('list'+p).innerHTML=items.map(x=>`<button type="button" class="choice choice-product ${x===state[side]?'selected':''}" data-side="${side}" data-id="${x.id}">${profile(x,side==='a')}<span><strong>${x.name}</strong><small>${x.id==='OPEN'?'CUT':caption(x)+' · '+x.shape+' · '+x.mount}</small></span><b>${x===state[side]?'Снять выбор':x.id==='OPEN'?'Выбрать':x.manufacturer+' · '+x.group}</b></button>`).join('')||'<p>Нет совпадений. Измените фильтры или сбросьте конфигурацию.</p>';
+ $('list'+p).innerHTML=items.map(x=>`<button type="button" class="choice choice-product ${x===state[side]?'selected':''}" data-side="${side}" data-id="${x.id}">${cardPhoto(x)}<span><strong>${x.name}</strong><small>${x.id==='OPEN'?'CUT':caption(x)+' · '+x.shape+' · '+x.mount}</small></span><b>${x===state[side]?'Снять выбор':x.id==='OPEN'?'Выбрать':x.manufacturer+' · '+x.group}</b></button>`).join('')||'<p>Нет совпадений. Измените фильтры или сбросьте конфигурацию.</p>';
 }
 function renderCables(){
  const f=frequencyValue(),bad=f>18000||($('frequency').value==='custom'&&f<=0);
