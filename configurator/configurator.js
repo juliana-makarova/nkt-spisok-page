@@ -10,49 +10,51 @@ function inGroup(x){
  return x.id==='OPEN'||[state.a,state.b,state.cable].every(y=>!y||y.id==='OPEN'||x.group===y.group)
 }
 // Photos represent product families. Never substitute another polarity or form.
-const photoFiles = [
-  "eupen/43-10-female-straight-assembly.png",
-  "eupen/43-10-male-straight-assembly.png",
-  "eupen/7-16-female-straight-assembly.png",
-  "eupen/7-16-male-straight-assembly.png",
-  "eupen/n-female-straight-assembly.png",
-  "eupen/n-male-right-angle-assembly.png",
-  "eupen/n-male-straight-assembly.png",
-  "hs/43-10-female-straight-assembly.webp",
-  "hs/43-10-male-right-angle-assembly.webp",
-  "hs/43-10-male-straight-assembly.webp",
-  "hs/43-10-male-straight-crimp.webp",
-  "hs/7-16-female-straight-assembly.webp",
-  "hs/7-16-male-right-angle-assembly.webp",
-  "hs/7-16-male-right-angle-solder.webp",
-  "hs/7-16-male-straight-assembly.webp",
-  "hs/7-16-male-straight-crimp.webp",
-  "hs/bnc-female-panel-crimp.webp",
-  "hs/bnc-male-right-angle-solder.webp",
-  "hs/bnc-male-straight-crimp.webp",
-  "hs/n-female-panel-crimp.png",
-  "hs/n-female-straight-assembly.webp",
-  "hs/n-female-straight-crimp.webp",
-  "hs/n-male-right-angle-assembly.webp",
-  "hs/n-male-right-angle-solder.webp",
-  "hs/n-male-straight-assembly.webp",
-  "hs/n-male-straight-crimp.webp",
-  "hs/qma-female-straight-solder.webp",
-  "hs/qma-male-right-angle-solder.webp",
-  "hs/qma-male-straight-solder.webp",
-  "hs/qn-female-panel-solder.webp",
-  "hs/qn-male-right-angle-solder.webp",
-  "hs/qn-male-straight-crimp.webp",
-  "hs/qn-male-straight-solder.webp",
-  "hs/sma-female-straight-crimp.webp",
-  "hs/sma-male-right-angle-solder.webp",
-  "hs/sma-male-straight-crimp.webp",
-  "hs/tnc-female-panel-crimp.webp",
-  "hs/tnc-female-straight-crimp.webp",
-  "hs/tnc-male-right-angle-assembly.webp",
-  "hs/tnc-male-right-angle-solder.webp",
-  "hs/tnc-male-straight-crimp.webp"
-];
+// Original width, height and product bounds (left, top, width, height).
+const photoBounds = {
+  "eupen/43-10-female-straight-assembly.png": [419, 294, 51, 38, 301, 245],
+  "eupen/43-10-male-straight-assembly.png": [289, 306, 21, 50, 247, 211],
+  "eupen/7-16-female-straight-assembly.png": [1416, 743, 554, 225, 278, 242],
+  "eupen/7-16-male-straight-assembly.png": [1416, 743, 502, 238, 285, 226],
+  "eupen/n-female-straight-assembly.png": [1416, 743, 500, 241, 338, 254],
+  "eupen/n-male-right-angle-assembly.png": [1416, 743, 468, 216, 337, 315],
+  "eupen/n-male-straight-assembly.png": [1416, 743, 511, 201, 322, 239],
+  "hs/43-10-female-straight-assembly.webp": [410, 223, 9, 12, 401, 205],
+  "hs/43-10-male-right-angle-assembly.webp": [410, 224, 21, 62, 389, 151],
+  "hs/43-10-male-straight-assembly.webp": [256, 217, 9, 21, 247, 180],
+  "hs/43-10-male-straight-crimp.webp": [410, 230, 141, 74, 136, 95],
+  "hs/7-16-female-straight-assembly.webp": [410, 230, 132, 63, 151, 108],
+  "hs/7-16-male-right-angle-assembly.webp": [410, 230, 157, 54, 85, 129],
+  "hs/7-16-male-right-angle-solder.webp": [410, 230, 134, 56, 109, 120],
+  "hs/7-16-male-straight-assembly.webp": [410, 230, 128, 69, 156, 106],
+  "hs/7-16-male-straight-crimp.webp": [410, 230, 150, 75, 134, 95],
+  "hs/bnc-female-panel-crimp.webp": [410, 230, 106, 59, 205, 120],
+  "hs/bnc-male-right-angle-solder.webp": [410, 230, 121, 36, 139, 156],
+  "hs/bnc-male-straight-crimp.webp": [650, 365, 155, 82, 363, 203],
+  "hs/n-female-panel-crimp.png": [650, 365, 183, 93, 314, 190],
+  "hs/n-female-straight-assembly.webp": [410, 230, 90, 49, 236, 134],
+  "hs/n-female-straight-crimp.webp": [410, 230, 94, 66, 210, 116],
+  "hs/n-male-right-angle-assembly.webp": [410, 230, 139, 35, 105, 166],
+  "hs/n-male-right-angle-solder.webp": [410, 230, 136, 34, 102, 164],
+  "hs/n-male-straight-assembly.webp": [410, 230, 96, 44, 233, 138],
+  "hs/n-male-straight-crimp.webp": [410, 230, 123, 61, 191, 122],
+  "hs/qma-female-straight-solder.webp": [410, 230, 98, 63, 226, 121],
+  "hs/qma-male-right-angle-solder.webp": [410, 230, 131, 46, 107, 146],
+  "hs/qma-male-straight-solder.webp": [650, 365, 167, 91, 328, 188],
+  "hs/qn-female-panel-solder.webp": [410, 230, 106, 66, 197, 105],
+  "hs/qn-male-right-angle-solder.webp": [410, 230, 134, 50, 120, 131],
+  "hs/qn-male-straight-crimp.webp": [410, 230, 114, 55, 186, 110],
+  "hs/qn-male-straight-solder.webp": [410, 230, 119, 61, 180, 111],
+  "hs/sma-female-straight-crimp.webp": [410, 230, 91, 49, 243, 125],
+  "hs/sma-male-right-angle-solder.webp": [410, 230, 138, 36, 107, 166],
+  "hs/sma-male-straight-crimp.webp": [410, 231, 79, 40, 263, 152],
+  "hs/tnc-female-panel-crimp.webp": [410, 230, 87, 48, 250, 134],
+  "hs/tnc-female-straight-crimp.webp": [410, 230, 92, 46, 242, 132],
+  "hs/tnc-male-right-angle-assembly.webp": [410, 230, 138, 30, 107, 174],
+  "hs/tnc-male-right-angle-solder.webp": [410, 230, 118, 35, 140, 159],
+  "hs/tnc-male-straight-crimp.webp": [410, 230, 100, 51, 232, 137]
+};
+const photoFiles = Object.keys(photoBounds);
 function cardPhoto(x){
  if(x.id==='OPEN')return '<span class="choice-image" aria-hidden="true">CUT</span>';
  const maker=x.manufacturer==='Eupen'?'eupen':'hs';
@@ -62,7 +64,14 @@ function cardPhoto(x){
  const prefix=maker+'/'+type+'-'+x.gender+'-'+shape+'-';
  const file=photoFiles.find(f=>f.startsWith(prefix+mount+'.'))||photoFiles.find(f=>f.startsWith(prefix));
  if(!file)return '<span class="choice-image" style="display:grid;place-items:center;color:#60728b;font-size:12px">Нет фото</span>';
- return `<img class="choice-image" loading="lazy" src="../assets/configurator/connectors/${file}" alt="Фото серии ${caption(x)}, ${x.shape.toLowerCase()}" title="Фото серии, детали монтажа могут отличаться">`;
+ return thumbnail(file,caption(x)+", "+x.shape.toLowerCase());
+}
+function thumbnail(file,label){
+ const [w,h,x,y,bw,bh]=photoBounds[file];
+ const scale=Math.min(78/bw,58/bh);
+ const width=100*w*scale/92;
+ const tx=-100*(x+bw/2)/w,ty=-100*(y+bh/2)/h;
+ return `<span class="choice-image" style="position:relative;overflow:hidden;display:block"><img style="position:absolute;left:50%;top:50%;max-width:none;width:${width}%;height:auto;transform:translate(${tx}%,${ty}%)" loading="lazy" src="../assets/configurator/connectors/${file}" alt="Фото серии ${label}" title="Фото серии, детали монтажа могут отличаться"></span>`;
 }
 function renderConnectors(side){
  const p=side.toUpperCase();
