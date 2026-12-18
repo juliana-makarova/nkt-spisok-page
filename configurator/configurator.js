@@ -99,6 +99,45 @@ function componentsValid(){return Boolean(state.a&&state.b&&state.cable&&frequen
 function paramsValid(){const l=lengthMeters();return componentsValid()&&l>=state.cable.minLengthMeters&&l<=state.cable.maxLengthMeters}
 function selectedTests(){return [...document.querySelectorAll('[name="test"]:checked')].map(x=>x.value)}
 function marks(){return ['A','Cable','B'].map(k=>$('marking'+k).value.trim())}
+// The daily feed may already contain tomorrow's rate after publication in Moscow.
+const moscowDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
+let exchange=null, pending=false, checkedDay='';
+function effectiveRate(data,today){
+ const euro=data.Valute.EUR;
+ const latest=data.Date.slice(0,10);
+ const future=latest>today;
+ const date=future?data.PreviousDate.slice(0,10):latest;
+ const rate=(future?euro.Previous:euro.Value)/euro.Nominal;
+ const age=(Date.parse(today)-Date.parse(date))/86400000;
+ if(!Number.isFinite(age)||age<0||age>14||!(rate>0&&Number.isFinite(rate))||euro.CharCode!=='EUR')throw Error('Invalid EUR rate');
+ return {date,rate};
+}
+async function refreshRate(){
+ if(pending)return;
+ pending=true;
+ const day=moscowDay();
+ if(checkedDay!==day)exchange=null;
+ checkedDay=day;
+ updateSummary();
+ try{
+  const response=await fetch('https://www.cbr-xml-daily.ru/daily_json.js',{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error('Rate unavailable');
+  exchange=effectiveRate(await response.json(),day);
+ }catch{exchange=null}
+ finally{pending=false;updateSummary()}
+}
+function rubles(eur){
+ return exchange&&eur!=null?Math.round(eur*exchange.rate*100)/100:null
+}
+function showPrice(calc){
+ const amount=rubles(calc?.eur);
+ $('price').textContent=amount!==null?amount.toLocaleString('ru-RU',{style:'currency',currency:'RUB'}):pending&&calc?.eur!=null?'Загрузка…':'По запросу';
+ const note=$('price').nextElementSibling;
+ note.textContent=calc?.eur==null?'Нет цены в прайсе':exchange?'Курс ЦБ РФ на '+exchange.date.split('-').reverse().join('.')+' · 1 € = '+exchange.rate.toFixed(4).replace('.',',')+' ₽':pending?'Получаем курс ЦБ РФ':'Курс ЦБ РФ недоступен. ';
+ if(calc?.eur!=null&&!pending&&!exchange){
+  const retry=document.createElement('button');retry.type='button';retry.className='link-button';retry.textContent='Повторить';retry.onclick=refreshRate;note.append(retry);
+ }
+}
 function calculate(){
  const {a,b,cable:c}=state,L=lengthMeters(),f=frequencyValue(),r=window.rates;
  const mass=c.kg*L+a.kg+b.kg;
@@ -129,7 +168,7 @@ function updateSummary(){
  put('draft',a&&b&&c?'Артикул сборки':'Предварительный артикул');
  const calc=valid?calculate():null;
  $('results').innerHTML=[['Волновое сопротивление','50 Ом'],...['Масса сборки','Потери на кабеле','Потери на разъёмах','Потери на сборке'].map((label,i)=>[label,calc?fmt(calc[['mass','cableLoss','connectorLoss','total'][i]])+(i?' дБ':' кг'):'–'])].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
- put('price',calc?.eur==null?'По запросу':calc.eur.toLocaleString('ru-RU',{style:'currency',currency:'EUR'}));
+ showPrice(calc);
  const status=$('status');status.className='status '+(valid?'valid':'warning');
  status.querySelector('span').textContent=valid?'Обязательные данные заполнены':componentsValid()?'Проверьте длину сборки':frequencyValue()>18000?'Частота недоступна':'Выберите разъёмы, частоту и кабель';
  if(c){
@@ -147,7 +186,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.choice');if(c?.
 function frequencyChanged(){if(state.cable&&!cableSupportsFrequency(state.cable))state.cable=null;renderAll()}
 $('frequency').addEventListener('change',()=>{$('customFrequencyWrap').hidden=$('frequency').value!=='custom';frequencyChanged()});['length','lengthUnit','markingA','markingCable','markingB','heatshrink','extraTests','comment'].forEach(id=>$(id).addEventListener('input',updateSummary));$('customFrequency').addEventListener('input',frequencyChanged);document.querySelectorAll('[name="test"]').forEach(x=>x.addEventListener('change',updateSummary));
 $('resetButton').addEventListener('click',()=>{state.a=state.b=state.cable=null;state.step=state.maxStep=0;$('configForm').reset();$('customFrequencyWrap').hidden=true;renderAll();goToStep(0)});$('printButton').addEventListener('click',downloadSpec);
-$('addToCart').addEventListener('click',()=>{const request={code:$('assemblyCode').textContent,a:state.a,b:state.b,cable:state.cable,length:lengthLabel(),frequency:frequencyValue(),heatshrink:$("heatshrink").checked,calculations:calculate(),marking:{a:$('markingA').value,cable:$('markingCable').value,b:$('markingB').value},tests:selectedTests(),extraTests:$('extraTests').value,comment:$('comment').value};localStorage.setItem('nkt-demo-cart',JSON.stringify(request));$('cartCount').textContent='1';$('cartContent').innerHTML=`<strong>${$('assemblyCode').textContent}</strong><p>${state.a.name} · ${state.cable.name} · ${state.b.name}<br>${lengthLabel()} · ${frequencyValue()} МГц</p><p>Все параметры сохранены вместе с конфигурацией.</p>`;$('cartDialog').showModal()});
+$('addToCart').addEventListener('click',()=>{const request={code:$('assemblyCode').textContent,a:state.a,b:state.b,cable:state.cable,length:lengthLabel(),frequency:frequencyValue(),heatshrink:$("heatshrink").checked,calculations:calculate(),priceRub:rubles(calculate().eur),exchange,marking:{a:$('markingA').value,cable:$('markingCable').value,b:$('markingB').value},tests:selectedTests(),extraTests:$('extraTests').value,comment:$('comment').value};localStorage.setItem('nkt-demo-cart',JSON.stringify(request));$('cartCount').textContent='1';$('cartContent').innerHTML=`<strong>${$('assemblyCode').textContent}</strong><p>${state.a.name} · ${state.cable.name} · ${state.b.name}<br>${lengthLabel()} · ${frequencyValue()} МГц</p><p>Все параметры сохранены вместе с конфигурацией.</p>`;$('cartDialog').showModal()});
 $('cableDatasheet').addEventListener('click',()=>{if(!state.cable)return;$('infoContent').innerHTML=`<p><strong>${state.cable.name}</strong></p><p>${state.cable.manufacturer} · ${state.cable.size} · кабельная группа ${state.cable.group}</p><p>Диапазон: ${state.cable.size} · Масса: ${fmt(state.cable.kg)} кг/м · 50 Ом</p><p class="data-note">Официальный технический файл пока не добавлен в проектные материалы.</p>`;$('infoDialog').showModal()});$('cartButton').addEventListener('click',()=>{$('cartContent').innerHTML=localStorage.getItem('nkt-demo-cart')?'В корзине сохранена одна демонстрационная конфигурация со всеми параметрами запроса.':'Корзина пока пуста.';$('cartDialog').showModal()});document.querySelectorAll('.dialog-close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 function loadHash(){const p=new URLSearchParams(location.hash.slice(1));if(p.get('a'))state.a=connectors.find(x=>x.id===p.get('a'))||null;if(p.get('b'))state.b=connectors.find(x=>x.id===p.get('b'))||null;if(p.get('c'))state.cable=cables.find(x=>x.id===p.get('c'))||null;if(p.get('l'))$('length').value=p.get('l');if(p.get('u'))$('lengthUnit').value=p.get('u');if(p.get('f')){$('frequency').value=[...$('frequency').options].some(x=>x.value===p.get('f'))?p.get('f'):'custom';if($('frequency').value==='custom'){$('customFrequency').value=p.get('f');$('customFrequencyWrap').hidden=false}}
  if(state.a?.id==='OPEN')state.a=null;
@@ -157,3 +196,6 @@ function loadHash(){const p=new URLSearchParams(location.hash.slice(1));if(p.get
  goToStep(Math.max(0,Math.min(parseInt(p.get('s'))||0,state.maxStep)))
 }
 loadHash();
+refreshRate();
+setInterval(()=>{if(!document.hidden&&(checkedDay!==moscowDay()||!exchange))refreshRate()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&checkedDay!==moscowDay())refreshRate()});
