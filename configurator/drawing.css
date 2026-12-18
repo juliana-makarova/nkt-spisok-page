@@ -27,3 +27,11 @@
 #diagram button[data-focus="cable"] svg{z-index:1}
 @media(max-width:600px){#diagram{grid-template-columns:32% 36% 32%;padding-block:12px}}
 
+.choice-product{isolation:isolate}
+.choice-product .choice-image{background:transparent}
+/* Only these series have a white matte in the source photo. */
+.choice-image:has(img[src*="/connectors/eupen/"]),
+.choice-image:has(img[src*="/connectors/hs/43-10-"]){mix-blend-mode:darken}
+.form-section.review-intro{border:0}
+.config-form:has(.step-panel.active .review-intro){border-top:0}
+
