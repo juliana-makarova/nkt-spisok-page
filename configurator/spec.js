@@ -33,7 +33,7 @@ async function downloadSpec(){
  const desc=x=>caption(x)+(x.id==='OPEN'?'':' · '+x.name);
  const rows=[['Кабель',cable.name],['Разъём A',desc(a)],['Разъём B',desc(b)],['Термоусадка',heat?'Да':'Нет'],['Маркировка',$('reviewMarking').textContent],['Длина',$('summaryLength').textContent],['Рабочая частота',$('summaryFrequency').textContent],...[...$('results').children].map(r=>[r.firstChild.textContent,r.lastChild.textContent]),['Тестирование',$('reviewTests').textContent],['Дополнительные тесты',$('reviewExtraTests').textContent]];
  g.fillStyle='#edf5ff';g.fillRect(94,309,1300,320);
- g.fillStyle=ink;g.fillRect(420,460,648,22);g.fillStyle='#b5cff3';g.fillRect(420,463,648,16);
+ g.fillStyle=ink;g.fillRect(412,461,664,20);g.fillStyle='#b5cff3';g.fillRect(412,464,664,14);
  label('L = '+$('summaryLength').textContent,645,415,30);
  label(caption(a),140,595,26);label(caption(b),1030,595,26);
  await Promise.all([a,b].map(async(x,i)=>{

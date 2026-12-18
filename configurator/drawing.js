@@ -8,7 +8,7 @@ function profile(x,left=false,heat=false){
  const path=d=>'<path d="'+d+'"/>', oval=(cx,rx,ry,fill='white')=>'<ellipse cx="'+cx+'" cy="60" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'"/>';
  const band=(a,b,r)=>path(`M${a} ${60-r} H${b} v${2*r} H${a} q-12 ${-r} 0 ${-2*r}Z`)+oval(b,r*.31,r);
  const lines=(a,n,step,r)=>Array.from({length:n},(_,i)=>path(`M${a+i*step} ${60-r}q-10 ${r} 0 ${2*r}`)).join('');
- let art=path('M-1 52H75V68H-1');
+ let art=path('M7 51H75V69H7Q-7 60 7 51Z');
  if(!x) art='<g stroke-dasharray="5 5" fill="none" opacity=".5">'+path('M0 52H62V39H151Q167 60 151 81H62V68H0')+'</g>';
  else if(x.id==='OPEN') art=band(6,110,8)+oval(110,1.6,5)+oval(110,.7,2,'#223952');
  else{
@@ -16,7 +16,7 @@ function profile(x,left=false,heat=false){
  const plug=x.gender==='male',pin=plug!==Boolean(reverse);
  const angle=x.shape==='Угловой',panel=x.shape==='Панельный';
  art+=band(14,66,12)+lines(21,2,5,12)+band(54,83,16);
- if(heat)art+=path('M0 49H12L19 45H50V75H19L12 71H0Z').replace('/>',' fill="#b2cff7"/>');
+ if(heat)art+=path('M7 49H12L19 45H50V75H19L12 71H7Q-7 60 7 49Z').replace('/>',' fill="#b2cff7"/>');
  if(angle)art+=path('M59 44H69V20H99V76H59Q50 60 59 44Z')+oval(80,10,10,'#e3edf7')+path('M74 64L86 56');
  else art+=band(72,112,19);
  let face=band(89,132,18);
@@ -48,6 +48,11 @@ function draw(){
  const heat=$('heatshrink').checked;
  $('diagram').innerHTML=node('connectorA','Разъём A',profile(a,true,heat),caption(a))+node('cable',lengthLabel(),wire(cable),cable?.name||'Выбрать кабель')+node('connectorB','Разъём B',profile(b,false,heat),caption(b));
  const svg=$('diagram').querySelectorAll('svg');
- svg[1].style.height=svg[0].getBoundingClientRect().width*16/226+'px';
+ // Tuck both ends of the wire underneath the curved ferrules.
+ const overlap=svg[0].clientWidth*7/226;
+ svg[1].style.width='calc(100% + '+2*overlap+'px)';
+ svg[1].style.marginLeft=-overlap+'px';
+ for(const i of [0,2])svg[i].parentElement.style.zIndex=1;
+ svg[1].style.height=svg[0].clientWidth*16/226+'px';
 }
 window.addEventListener('resize',draw);
