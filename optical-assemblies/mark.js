@@ -2,6 +2,8 @@
   const track=document.querySelector('.mark-track');
   const stage=track.firstElementChild;
   const video=stage.querySelector('video');
+  video.defaultPlaybackRate=1.25;
+  video.playbackRate=video.defaultPlaybackRate;
   const letters=document.querySelector('#mark-letters');
   const plate=document.querySelector('#mark-plate');
   const clip=stage.querySelector('#mark-video');
@@ -45,7 +47,7 @@
     const exit=ease(clamp((episode-.8)/.2));
     workshop.style.opacity=pinned?1-exit:1;
     workshop.style.transform='translateY('+(-30*exit)+'px)';
-    const p=clamp(progress/.84);
+    const p=clamp(progress/.75);
     const reveal=ease(clamp((p-.12)/.21));
     const wash=ease(clamp(p/.27));
     letters.style.opacity=1-reveal;
