@@ -2,7 +2,6 @@
   const track=document.querySelector('.mark-track');
   const stage=track.firstElementChild;
   const video=stage.querySelector('video');
-  const button=stage.querySelector('button');
   const letters=document.querySelector('#mark-letters');
   const plate=document.querySelector('#mark-plate');
   const clip=stage.querySelector('#mark-video');
@@ -16,18 +15,13 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ease=x=>x*x*(3-2*x);
-  let paused=reduced.matches, visible=false, pending=false;
+  let showing=false, visible=false, pending=false;
   function playback(){
-    if(visible&&!paused)video.play().catch(()=>{if(visible&&video.paused){paused=true;label()}});
+    const running=visible&&!reduced.matches;
+    flow.style.animationPlayState=running?'running':'paused';
+    if(running&&showing)video.play().catch(()=>{});
     else video.pause();
-    label();
   }
-  function label(){
-    flow.style.animationPlayState=paused||!visible?'paused':'running';
-    button.textContent=paused?'▶':'Ⅱ';
-    button.setAttribute('aria-label',paused?'Запустить анимацию':'Приостановить анимацию');
-  }
-  button.onclick=()=>{paused=!paused;playback()};
   function render(){
     pending=false;
 
@@ -56,10 +50,8 @@
     const wash=ease(clamp(p/.27));
     letters.style.opacity=1-reveal;
     copy.style.opacity=1-ease(clamp(phase/.09));
-    button.classList.toggle('on-light',wash<.55);
     const a=ease(clamp(p/.43)),b=clamp((p-.43)/.48);
     const bounds=copy.getBoundingClientRect();
-    button.style.setProperty('--mark-left',bounds.left+'px');
     const initial=Math.min(bounds.width/485,620/485,w*(w<650?.77:.42)/485,h*.16/110);
     const full=Math.min(w*.91/400,h*.6/68);
     // Centre the final zoom on the vertical stroke of P.
@@ -71,12 +63,17 @@
     plate.setAttribute('transform','translate('+w/2+' '+h*.5+') scale('+arrowScale+') translate(-295 -143)');
     clip.setAttribute('transform',transform);
     video.style.opacity=reveal;
-    button.hidden=reduced.matches;
+    const active=!pinned||reveal>0;
+    if(active!==showing){
+      showing=active;
+      playback();
+      if(!showing)video.currentTime=0;
+    }
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(render)}}
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback();schedule()}).observe(track);
   addEventListener('scroll',()=>{if(visible)schedule()},{passive:true});
   addEventListener('resize',schedule);
-  reduced.onchange=()=>{paused=reduced.matches;playback();schedule()};
+  reduced.onchange=()=>{playback();schedule()};
   render();
 })();

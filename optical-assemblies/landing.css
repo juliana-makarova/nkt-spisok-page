@@ -334,10 +334,10 @@ html:has(#quote[open]){overflow:hidden}
 .mark-track{height:255svh;background:white}
 .mark-stage{position:sticky;top:55px;height:calc(100svh - 55px);overflow:hidden}
 .mark-stage video,.mark-stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mark-stage button{position:absolute;bottom:22px;right:5%;border:1px solid #ffffff99;border-radius:50%;width:42px;height:42px;background:#071b30cc;color:white;cursor:pointer}
+
 @media(prefers-reduced-motion:reduce){.mark-track{height:auto}.mark-stage{position:relative;top:0}}
 @media print{#production-intro{display:none}}
-.mark-stage{background:white}.mark-stage button[hidden]{display:none}
+.mark-stage{background:white}
 .mark-flow,.mark-copy{position:absolute;inset:0}
 .mark-flow{overflow:hidden;background:#173e65}
 .mark-flow i{position:absolute;inset:0;margin:auto;width:95vmax;height:95vmax;background:radial-gradient(circle,var(--core),var(--edge) 30%,transparent 69%);animation:drift var(--duration) ease-in-out infinite;animation-play-state:inherit}
@@ -350,9 +350,9 @@ html:has(#quote[open]){overflow:hidden}
 .mark-copy{margin:auto;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(30px,8svh,110px) 0;color:white;pointer-events:none}
 .mark-copy h2{color:inherit;max-width:15em;font-size:clamp(30px,3.1vw,60px);font-weight:400;line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
 .mark-copy p{align-self:flex-end;width:min(100%,28em);font-size:clamp(16px,1.27vw,23px);line-height:1.36;margin:0;color:inherit;text-wrap:pretty}
-.mark-stage button{bottom:2.4%;left:var(--mark-left);right:auto;background:#071b3040}
+
 @media(max-width:700px){.mark-copy{padding:8svh 0 11svh}.mark-copy p{align-self:start;font-size:15px}}
-@media(max-height:600px){.mark-copy{padding:4svh 0}.mark-copy h2{font-size:clamp(19px,5svh,27px)}.mark-copy p{font-size:13px;align-self:end;width:85%;max-width:42em}.mark-stage button{width:32px;height:32px}}
+@media(max-height:600px){.mark-copy{padding:4svh 0}.mark-copy h2{font-size:clamp(19px,5svh,27px)}.mark-copy p{font-size:13px;align-self:end;width:85%;max-width:42em}}
 
 .mark-stage video{clip-path:url(#mark-video);opacity:0}
 .mark-track{height:405svh}
@@ -363,7 +363,7 @@ html:has(#quote[open]){overflow:hidden}
 .mark-track{height:auto}
 .mark-stage{position:relative;top:auto;height:auto;padding-top:max(100svh,540px)}
 .mark-stage video,.mark-stage svg,.mark-flow,.mark-copy{height:max(100svh,540px);bottom:auto}
-.mark-stage{background:#06243d}.mark-stage button{top:calc(max(100svh,540px) - 50px);bottom:auto}
+.mark-stage{background:#06243d}
 }
 #production{color:#10273e;padding:clamp(52px,6vw,100px) 0}
 .plant-title{font-size:clamp(36px,4.25vw,64px);font-weight:400;letter-spacing:-.035em;line-height:1.06;margin:0 0 clamp(36px,4vw,64px)}
@@ -436,7 +436,7 @@ html:has(#quote[open]){overflow:hidden}
 
 /* NKT PRO */
 .mark-stage{background:white}
-.mark-stage button.on-light{background:white;color:#173e65;border-color:#98afc2}
+
 .mark-copy{color:#10273e;padding:6svh 0 12svh}
 .mark-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%;align-items:end}
 .mark-label{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#14549a;font-weight:500;margin-bottom:2svh}
@@ -522,7 +522,8 @@ html:has(#quote[open]){overflow:hidden}
 }
 
 @media(max-height:650px),(prefers-reduced-motion:reduce){
- .mark-stage:after{content:"";display:block;aspect-ratio:16/9;background:url("assets/applications/industrial.png") center/cover}
+ .mark-stage{display:flex;flex-direction:column}
+ .mark-stage video{position:relative;order:1;height:auto;aspect-ratio:16/9;clip-path:none;opacity:1!important}
 }
 
 .project-spec [data-spec="fibers"]{max-width:100%;flex-wrap:wrap}
