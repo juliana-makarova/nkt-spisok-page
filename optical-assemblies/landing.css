@@ -280,7 +280,7 @@ body .hero .hero-description-grid p.lead{color:var(--text);font-size:var(--type-
 .project-spec button:hover,.project-spec button[aria-pressed=true]{background:#13425a;border-color:#69e3f3;color:#85efff}
 .project-spec input{width:156px}
 .project-spec input::placeholder{color:#96b3ca}
-.project-action{margin-top:clamp(32px,5vw,72px);position:relative;isolation:isolate;padding:clamp(24px,2.3vw,36px) clamp(20px,3vw,48px);color:#081a30;grid-template-columns:1fr auto}
+.project-action{margin-top:clamp(48px,7vw,112px);position:relative;isolation:isolate;padding:clamp(24px,2.3vw,36px) clamp(20px,3vw,48px);color:#081a30;grid-template-columns:1fr auto}
 #project{overflow-x:clip}
 .project-action::before,.project-action::after{content:"";position:absolute;pointer-events:none}
 .project-action::before{inset:50% -50vw 0;z-index:-2;border-top:1px solid #49879b;background:linear-gradient(transparent,#061b30)}
