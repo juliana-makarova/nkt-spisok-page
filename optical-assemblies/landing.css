@@ -280,7 +280,12 @@ body .hero .hero-description-grid p.lead{color:var(--text);font-size:var(--type-
 .project-spec button:hover,.project-spec button[aria-pressed=true]{background:#13425a;border-color:#69e3f3;color:#85efff}
 .project-spec input{width:156px}
 .project-spec input::placeholder{color:#96b3ca}
-.project-action{margin-top:clamp(32px,5vw,72px);padding:clamp(30px,3vw,46px) 0;background:#69e3f3;color:#081a30;box-shadow:0 0 0 100vmax #69e3f3;clip-path:inset(0 -100vmax);grid-template-columns:1fr auto}
+.project-action{margin-top:clamp(32px,5vw,72px);position:relative;isolation:isolate;padding:clamp(24px,2.3vw,36px) clamp(20px,3vw,48px);color:#081a30;grid-template-columns:1fr auto}
+#project{overflow-x:clip}
+.project-action::before,.project-action::after{content:"";position:absolute;pointer-events:none}
+.project-action::before{inset:50% -50vw 0;z-index:-2;border-top:1px solid #49879b;background:linear-gradient(transparent,#061b30)}
+.project-action::after{inset:0;z-index:-1;background:#69e3f3;border-radius:clamp(16px,1.5vw,24px)}
+#project + #selection-control.route{border-top:0}
 .project-action h3{font-size:clamp(24px,2vw,32px);margin-bottom:12px;font-weight:400}
 #project .project-action p{color:#10354c;max-width:760px;font-size:16px}
 #project a{display:inline-flex;align-items:center;gap:26px;padding:16px 26px;background:#69e3f3;color:#071b30;border-radius:50px;font-weight:500;text-decoration:none}
