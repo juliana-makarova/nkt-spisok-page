@@ -93,17 +93,35 @@ document.querySelectorAll('.site-header nav a').forEach(link => link.addEventLis
       return value && name+' — '+value;
     };
   });
+  const customFibers=project.querySelector('#custom-fibers');
+  customFibers.oninput=()=>{
+    customFibers.setCustomValidity('');
+    for(const button of customFibers.parentElement.querySelectorAll('button'))button.setAttribute('aria-pressed','false');
+  };
+  const fiberForms={one:'волокно',few:'волокна',many:'волокон'};
+  const plural=new Intl.PluralRules('ru');
   const selected=key=>project.querySelector('[data-spec="'+key+'"] [aria-pressed=true]')?.textContent;
   for(const button of project.querySelectorAll('button')){
     button.setAttribute('aria-pressed','false');
     button.onclick=()=>{
       const active=button.getAttribute('aria-pressed')==='true';
-      for(const item of button.parentElement.children)item.setAttribute('aria-pressed',item===button&&!active);
+      if(button.parentElement.dataset.spec==='fibers'){
+        customFibers.value='';
+        customFibers.setCustomValidity('');
+      }
+      for(const item of button.parentElement.querySelectorAll('button'))item.setAttribute('aria-pressed',item===button&&!active);
     };
   }
   let previous;
   length.oninput=()=>length.setCustomValidity('');
   for(const link of project.querySelectorAll('a'))link.onclick=e=>{
+    const count=customFibers.value.trim()||selected('fibers');
+    if(count&&(!/^[1-9][0-9]*$/.test(count)||!Number.isSafeInteger(Number(count)))){
+      e.preventDefault();
+      customFibers.setCustomValidity('Введите целое количество волокон больше нуля.');
+      customFibers.reportValidity();
+      return;
+    }
     const meters=length.value.trim().replace(',','.');
     if(meters&&(!/^\d+(\.\d+)?$/.test(meters)||Number(meters)<=0)){
       e.preventDefault();
@@ -113,7 +131,7 @@ document.querySelectorAll('.site-header nav a').forEach(link => link.addEventLis
     }
     e.preventDefault();
     const summary=[
-      selected('fibers')&&selected('fibers')+(['2','4'].includes(selected('fibers'))?' волокна':' волокон'),
+      count&&count+' '+fiberForms[plural.select(Number(count))],
       selected('type'),meters&&meters.replace('.',',')+' м',
       selected('route')&&selected('route').toLowerCase()+' прокладка',
       ...details.map(read=>read().replace(/^Соединитель /,'').replace(/^(Кабель|Розетки и ответвления) — /,''))

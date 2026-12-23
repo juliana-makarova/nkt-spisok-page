@@ -524,3 +524,8 @@ html:has(#quote[open]){overflow:hidden}
 @media(max-height:650px),(prefers-reduced-motion:reduce){
  .mark-stage:after{content:"";display:block;aspect-ratio:16/9;background:url("assets/applications/industrial.png") center/cover}
 }
+
+.project-spec [data-spec="fibers"]{max-width:100%;flex-wrap:wrap}
+#custom-fibers{width:94px;text-align:center;padding:0 7px}
+#custom-fibers:not(:placeholder-shown){border-color:#69e3f3;color:#85efff}
+@media(max-width:380px){.project-spec [data-spec="fibers"] button{min-width:40px;padding-inline:8px}}

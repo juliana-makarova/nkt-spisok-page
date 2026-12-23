@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="landing.css?v=20260810-5">
+  <link rel="stylesheet" href="landing.css?v=fibers1">
   <link rel="stylesheet" href="route.css">
   <link rel="stylesheet" href="applications.css">
   <link rel="stylesheet" href="odc.css">
@@ -227,7 +227,7 @@
             <h2 id="project-title">Кабельная сборка<br><span>под ваш проект</span></h2>
             <p>Укажите известные параметры. Остальное подберём вместе с инженером НКТ.</p>
             <div class="project-spec">
-              <div role="group" aria-label="Количество волокон"><strong>Количество волокон</strong><div data-spec="fibers"><button>2</button><button>4</button><button>12</button><button>24</button></div></div>
+              <div role="group" aria-label="Количество волокон"><strong>Количество волокон</strong><div data-spec="fibers"><button>2</button><button>4</button><button>12</button><button>24</button><input id="custom-fibers" inputmode="numeric" placeholder="Другое" aria-label="Другое количество волокон"></div></div>
               <div role="group" aria-label="Тип волокна"><strong>Тип волокна</strong><div data-spec="type"><button aria-label="Одномодовое SM">SM</button><button aria-label="Многомодовое MM">MM</button></div></div>
               <label><strong>Длина сборки, м</strong><input type="text" inputmode="decimal" placeholder="Например, 15" maxlength="12"></label>
               <div class="ends" role="group" aria-label="Соединители с каждой стороны сборки"><strong>Соединители с каждой стороны</strong><div><input aria-label="Соединитель A" data-detail-name="Соединитель A" placeholder="A · ODC" maxlength="60"><input aria-label="Соединитель B" data-detail-name="Соединитель B" placeholder="B · LC" maxlength="60"></div></div>
@@ -313,7 +313,7 @@
   </dialog>
   <dialog id="successDialog"><button class="dialog-close" aria-label="Закрыть">×</button><p class="eyebrow">Запрос сформирован</p><h2>Спасибо! Параметры приняты.</h2><p>В рабочей версии страницы данные будут переданы специалисту НКТ. Это демонстрационный прототип.</p><button class="button primary" type="button">Вернуться на страницу</button></dialog>
   <dialog id="documentDialog"><button class="dialog-close" aria-label="Закрыть">×</button><p class="eyebrow">Техническая документация</p><h2 id="documentTitle">Даташит</h2><p>Слот для финального PDF-файла подготовлен. В рабочей версии документ начнёт скачиваться по этой кнопке.</p><button class="button primary" type="button">Понятно</button></dialog>
-  <script src="landing.js"></script>
+  <script src="landing.js?v=fibers1"></script>
   <script src="applications.js"></script>
   <script src="odc.js"></script>
   <script src="explore.js"></script>
