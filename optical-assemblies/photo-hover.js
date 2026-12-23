@@ -102,7 +102,7 @@
   toggle.setAttribute('role','group');
   toggle.setAttribute('aria-label','Вид сборки');
   toggle.innerHTML=`
-    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10"/><path stroke-dasharray="2 3" d="M12 2v10"/></svg>Чертёж</button>
+    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10"/><path stroke-dasharray="2 3" d="M12 2v10"/></svg>Схема</button>
     <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>Фото</button>`;
   const [drawingButton,photoButton]=toggle.children;
   toggle.className='ex-toggle';
