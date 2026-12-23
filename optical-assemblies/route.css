@@ -81,6 +81,7 @@
 
 .rolling .selection-control-footer{position:relative;z-index:1}
 @media(max-width:800px){
+ .rolling .plant-expert{transform:translateY(calc(-50% + (1 - var(--expert,0))*10px))}
  .rolling .plant-expert>div:last-child{padding:14px 0 0}
  .rolling .plant-expert blockquote:before{font-size:60px;height:25px}
  .rolling .plant-expert blockquote p{font-size:clamp(17px,2.35svh,21px);margin:0}
