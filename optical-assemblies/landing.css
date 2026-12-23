@@ -280,9 +280,9 @@ body .hero .hero-description-grid p.lead{color:var(--text);font-size:var(--type-
 .project-spec button:hover,.project-spec button[aria-pressed=true]{background:#13425a;border-color:#69e3f3;color:#85efff}
 .project-spec input{width:156px}
 .project-spec input::placeholder{color:#96b3ca}
-.project-action{margin-top:clamp(32px,5vw,72px);border-top:1px solid #355771;padding:46px 0 60px;grid-template-columns:1fr auto}
+.project-action{margin-top:clamp(32px,5vw,72px);padding:clamp(30px,3vw,46px) 0;background:#69e3f3;color:#081a30;box-shadow:0 0 0 100vmax #69e3f3;clip-path:inset(0 -100vmax);grid-template-columns:1fr auto}
 .project-action h3{font-size:clamp(24px,2vw,32px);margin-bottom:12px;font-weight:400}
-#project .project-action p{max-width:760px;font-size:16px}
+#project .project-action p{color:#10354c;max-width:760px;font-size:16px}
 #project a{display:inline-flex;align-items:center;gap:26px;padding:16px 26px;background:#69e3f3;color:#071b30;border-radius:50px;font-weight:500;text-decoration:none}
 #project a:hover{background:#bbf7ff}
 #project a span{font-size:24px;line-height:1}
@@ -298,8 +298,9 @@ body .hero .hero-description-grid p.lead{color:var(--text);font-size:var(--type-
  #project a{width:100%;justify-content:center;gap:12px;padding-inline:12px}
 }
 #project .project-main{margin-top:16px}
-#project .project-action a{background:transparent;border:1px solid #54819a;color:white}
-#project .project-action a:hover{border-color:#69e3f3;color:#69e3f3}
+#project .project-action a{background:#081a30;color:white}
+#project .project-action a:focus-visible{outline:3px solid #081a30;outline-offset:4px}
+#project .project-action a:hover{background:#164a9b}
 @media(max-width:600px){#project figure svg text{font-size:92px}}
 
 #project .project-spec>div,#project .project-spec label{padding:10px 0}
