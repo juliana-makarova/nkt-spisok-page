@@ -531,3 +531,11 @@ html:has(#quote[open]){overflow:hidden}
 #custom-fibers{width:94px;text-align:center;padding:0 7px}
 #custom-fibers:not(:placeholder-shown){border-color:#69e3f3;color:#85efff}
 @media(max-width:380px){.project-spec [data-spec="fibers"] button{min-width:40px;padding-inline:8px}}
+
+.route .solomatin-portrait{position:relative}
+.expert-label{display:flex;align-items:center;gap:14px;color:var(--route-cyan);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.13em;margin-bottom:18px}
+.expert-label::after{content:"";height:1px;flex:1;background:currentColor;opacity:.3}
+@media(min-width:801px){.expert-label{position:absolute;bottom:100%;width:100%}}
+.route .plant-expert blockquote p{text-wrap:balance}
+.route .plant-author{gap:3px;line-height:1.4;margin-top:clamp(16px,2vw,28px)}
+.route .plant-author b{font-size:17px;letter-spacing:-.01em}
