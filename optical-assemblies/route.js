@@ -44,7 +44,7 @@
     const fade=Math.min(1,Math.max(0,(raw-5.4)/.65));
     box.style.setProperty('--expert',fade);
     expert.inert=fade<.5;
-    nav.inert=box.querySelector('.selection-control-footer').inert=fade>=.5;
+    nav.inert=fade>=.5;
     const i=Math.round(pos);
     const d=pos-i;
     const f=Math.min(1,Math.max(0,(Math.abs(d)-.23)/.27));
@@ -63,8 +63,14 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function layout(){
     root.classList.toggle('rolling',!reduced.matches);
-    if(box.scrollHeight>box.clientHeight+2||expert.offsetHeight>box.clientHeight-24)root.classList.remove('rolling');
-    if(!root.classList.contains('rolling'))expert.inert=nav.inert=box.querySelector('.selection-control-footer').inert=false;
+    if(root.classList.contains('rolling')){
+      const footer=box.querySelector('.selection-control-footer');
+      const top=innerWidth>800?56:12;
+      const available=footer.offsetTop-top-12;
+      expert.style.top=(top+available/2)+'px';
+      if(box.scrollHeight>box.clientHeight+2||expert.offsetHeight>available)root.classList.remove('rolling');
+    }
+    if(!root.classList.contains('rolling'))expert.inert=nav.inert=false;
     draw();
   }
   root.classList.add('route');
