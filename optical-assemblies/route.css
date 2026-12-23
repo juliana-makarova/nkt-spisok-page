@@ -64,7 +64,7 @@
 .route .plant-expert img{height:auto;filter:saturate(.75)}
 .route .plant-expert a{margin-top:24px;background:var(--route-cyan);color:#071b30}
 .rolling .plant-expert{position:absolute;inset:50% 0 auto;margin:0;opacity:var(--expert,0);transform:translateY(calc(-50% + (1 - var(--expert,0))*28px))}
-.rolling :is(.route-nav,.selection-control-head,.selection-control-footer){opacity:calc(1 - var(--expert,0))}
+.rolling :is(.route-nav,.selection-control-head){opacity:calc(1 - var(--expert,0))}
 @media(max-width:800px){.route .plant-expert>div{padding:24px 0}.route .plant-expert img{max-height:31svh}.route .plant-author{margin-top:16px}}
 .route .plant-expert>.solomatin-portrait{padding:0}
 @media(max-width:800px){.route .solomatin-portrait img{max-height:22svh}}
@@ -77,4 +77,13 @@
  @supports not (text-box:trim-start cap alphabetic){
    .route .plant-expert blockquote p{margin-top:-.27em}
  }
+}
+
+.rolling .selection-control-footer{position:relative;z-index:1}
+@media(max-width:800px){
+ .rolling .plant-expert>div:last-child{padding:14px 0 0}
+ .rolling .plant-expert blockquote:before{font-size:60px;height:25px}
+ .rolling .plant-expert blockquote p{font-size:clamp(17px,2.35svh,21px);margin:0}
+ .rolling .plant-expert a,.rolling .plant-author{margin-top:12px}
+ .rolling .expert-label{margin-bottom:8px}
 }
