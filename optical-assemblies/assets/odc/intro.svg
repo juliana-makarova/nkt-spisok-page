@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2591" height="3887" viewBox="0 0 2591 3887" fill="none" stroke="#36e6fa" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<path id="loop" d="M1650 1790 C1656 1554 1375 1310 956 1459 C492 1624 502 2132 980 2413 C1480 2707 2152 2667 2346 2201 C2544 1725 1975 1170 1321 1210 C622 1210 127 1536 156 2051 Q168 2294 414 2503 L846 2798"/>
+<path id="turn" d="M1636 1790 C1550 1478 1260 1372 989 1496 C526 1707 657 2231 1125 2488 C1629 2765 2260 2659 2389 2208 C2514 1771 1936 1112 1300 1224 C618 1344 142 1674 207 2171 Q262 2407 454 2560 L819 2863"/>
+<g id="lc">
+<path d="M0 -28 H87 L119 -21 H181 L193 -30 H260 L275 -22 H415 L428 -15 H495 V15 H428 L415 22 H275 L260 30 H193 L181 21 H119 L87 28 H0 Z" fill="#071b30"/>
+<path d="M15 -27 V-9 H26 V-27 M40 -27 V-9 H51 V-26 M65 -26 V-9 H76 V-26 M90 -25 V-8 H100 V-23 M14 27 V9 H25 V27 M41 27 V9 H52 V27 M67 27 V9 H78 V27 M120 -21 V21 M181 -21 V21 M194 -29 V29 M260 -29 V29 M275 -21 V21 M415 -21 V21 M428 -15 V15 M484 -15 V15 M218 -30 L231 -48 H282 L344 -30 H390 V-22 M240 -37 H280 L332 -22 M295 4 H385 V14 H295Z"/>
+<path d="M0 0H495 M202 17H257 M202 -17H257" class="hidden"/>
+</g>
+<path id="thread" d="M-73 0 A73 94 0 0 1 73 0" transform="rotate(-65)"/>
+</defs>
+<style>.hidden{stroke:#1757a0;stroke-width:1.7;stroke-dasharray:11 9}</style>
+<g stroke-width="2.6">
+<use href="#loop"/><use href="#loop" transform="translate(-11 20)"/><use href="#turn"/><use href="#turn" transform="translate(17 -17)"/>
+<path d="M1624 1789 C1549 1491 1173 1338 846 1550 C461 1801 754 2332 1202 2540 C1781 2808 2281 2597 2381 2207 C2531 1619 1846 1084 1200 1240 C484 1412 59 1705 197 2230 Q263 2485 365 2595 Q453 2728 773 3030 M1644 1788 C1570 1468 1170 1322 837 1534 C420 1799 731 2343 1192 2559 C1790 2842 2298 2606 2400 2213 C2552 1621 1855 1061 1197 1221 C462 1395 30 1693 178 2236 Q240 2489 346 2606 Q433 2741 759 3045"/>
+<path d="M1660 1786 C1659 1492 1191 1293 883 1549 C519 1852 854 2356 1393 2531 C1925 2705 2433 2496 2345 1931 C2251 1331 1360 1016 749 1367 C28 1781 133 2250 350 2606 Q491 2808 764 2963" id="fourth"/>
+<use href="#fourth" transform="translate(14 -15)"/>
+</g>
+<g fill="#071b30">
+<path d="M1480 1941 L1542 1900 L1572 1848 L1597 1830 L1630 1785 C1650 1764 1721 1805 1711 1838 L1671 1902 L1660 1934 L1622 1975 L1602 2017Z"/>
+<path d="M1597 1830 Q1651 1818 1680 1883 M1572 1848 Q1634 1842 1671 1902 M1542 1900 Q1605 1891 1660 1934 M1501 1929 Q1565 1920 1618 1981 M1544 1901 L1578 1909 L1553 1955"/>
+<path d="M1343 1938 L1386 1910 Q1396 1904 1412 1911 L1607 1996 L1617 2014 L1562 2198 L1524 2229 L1309 2119 Z"/>
+<path d="M1343 1938 L1573 2035 L1610 2004 M1573 2035 L1524 2229"/>
+<ellipse cx="1379" cy="1967" rx="13" ry="16" transform="rotate(30 1379 1967)"/><ellipse cx="1542" cy="2036" rx="13" ry="16" transform="rotate(30 1542 2036)"/>
+<ellipse cx="1519" cy="2192" rx="13" ry="16" transform="rotate(30 1519 2192)"/>
+</g>
+<g class="hidden"><path d="M1695 1775 L1362 2202 M1334 1944 L1580 2053 M1304 2096 L1543 2205 M1640 1792 L1480 2027 M1682 1817 L1531 2047"/>
+<ellipse cx="1460" cy="2062" rx="84" ry="97" transform="rotate(32 1460 2062)"/></g>
+<g transform="translate(1390 2148) rotate(33)">
+<path d="M-73 0 L-73 -105 A73 61 0 0 1 73 -105 V0Z" fill="#071b30"/>
+<g transform="scale(1 .67)">
+<path id="ridge" d="M-73 0 A73 96 0 0 1 73 0"/>
+<use href="#ridge" y="-14"/><use href="#ridge" y="-28"/><use href="#ridge" y="-42"/><use href="#ridge" y="-56"/><use href="#ridge" y="-70"/><use href="#ridge" y="-84"/><use href="#ridge" y="-98"/><use href="#ridge" y="-112"/><use href="#ridge" y="-126"/><use href="#ridge" y="-140"/>
+</g>
+<ellipse rx="73" ry="64" fill="#071b30"/><ellipse rx="64" ry="56"/>
+<path d="M-61 16 A63 54 0 0 0 59 -21 M-52 31 A56 49 0 0 0 47 -37" class="hidden"/>
+<path d="M-55 28 Q-20 3 -29 -49 M-64 0 H64 M0 -164 V84" class="hidden"/>
+</g>
+<use href="#lc" transform="translate(765 3032) rotate(22) scale(1.2 1.37)"/>
+<use href="#lc" transform="translate(770 2960) rotate(21) scale(1.42 1.45)"/>
+<use href="#lc" transform="translate(800 2860) rotate(23) scale(1.4 1.4)"/>
+<use href="#lc" transform="translate(835 2795) rotate(22) scale(1.24 1.3)"/>
+</svg>

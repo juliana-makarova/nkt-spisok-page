@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 72 560 373" fill="none" stroke="#00e3ff" stroke-width=".82" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision">
+<style>
+.fine{stroke:#01a6da;stroke-width:.62}
+.hidden{stroke:#1055a3;stroke-width:.65;stroke-dasharray:4 5}
+@media(max-width:500px){svg{stroke-width:1.25}.fine,.hidden{stroke-width:1}}
+</style>
+<defs>
+ <path id="row" stroke="#48cfff" stroke-width="1.42" stroke-dasharray=".04 2.05" d="M-11.3 0h22.7"/>
+ <g id="insert">
+  <rect x="-24" y="-10" width="48" height="20" rx="1.6"/>
+  <path class="fine" d="M-24 -8l-2 -3v-3h47l3 4M-26 -11v18l2 3"/>
+  <circle cx="-17" r="2.25"/><circle cx="17" r="2.25"/>
+  <use href="#row" y="-1.55"/><use href="#row" y="1.55"/>
+ </g>
+ <clipPath id="flats"><rect x="-58" y="-85" width="116" height="170"/></clipPath>
+</defs>
+<path d="M200 320Q182 394 187 490M227 359Q215 417 218 490M391 282Q369 346 381 490M430 304Q409 356 415 490"/>
+<path class="hidden" d="M214 346Q199 411 202 490M408 297Q390 373 398 490"/>
+<path d="M407 244C375 260 391 302 416 300L429 301"/>
+<path class="fine" d="M169 265L221 173Q223 169 228 169.5L329 170Q332 170 335 175L385 262Q386 265 383 270L335 355Q333 359 328 359H225Q221 359 218 354L170 269Z"/>
+<path d="M170 265L220 353Q222 358 228 358.5M225 169.5H327"/>
+<circle cx="277.5" cy="264.5" r="91"/>
+<circle class="hidden" cx="277.5" cy="264.5" r="86"/>
+<g transform="translate(279 261) rotate(-13)">
+ <ellipse class="fine" cy="3" rx="75" ry="76"/>
+ <ellipse cy="2" rx="70" ry="71"/>
+ <path d="M-58 -37V39L-62 35V-32ZM58 -37V39L62 35V-32Z"/>
+ <g clip-path="url(#flats)">
+  <circle class="fine" r="66"/><circle cx="3" cy="-1" r="59"/>
+  <circle class="fine" cx="4" cy="-1" r="56"/>
+ </g>
+ <circle cx="7" cy="-2" r="48"/>
+ <circle class="fine" cx="7" cy="-2" r="45"/>
+ <circle cx="4" cy="1" r="38"/>
+ <path d="M0 39v-7h9v7M2 38v-4h7"/>
+ <path class="fine" d="M-22 -18h44q6 7 6 17t-6 17h-44q-6 -7 -6 -17t6 -17Z"/>
+ <use href="#insert" x="3" y="2"/>
+</g>
+<path d="M480 183Q488 187 499 183Q519 185 529 192Q531 199 542 204Q556 218 560 235Q558 241 563 248Q564 264 559 277Q551 286 549 295Q540 307 526 315Q516 315 510 323Q488 328 468 323Q462 317 453 318Q441 313 430 303L418 294Q400 273 408 244Q412 226 428 210Q440 207 443 196Q461 186 480 183Z"/>
+<g class="fine">
+ <path id="rib" d="M443 204Q432 217 425 235Q417 259 429 282Q436 301 460 314"/>
+ <path d="M441 203Q429 217 422 235Q414 259 426 282Q433 301 456 314 M438 205Q426 217 419 235Q411 259 423 282Q430 301 451 313 M434 208Q422 220 416 235Q408 259 420 282Q426 300 445 311"/>
+ <path d="M412 233Q427 232 424 242T412 252M411 283Q431 281 436 299H424"/>
+</g>
+<g transform="translate(494 254) rotate(19)">
+ <ellipse rx="66" ry="69"/><ellipse class="fine" rx="63" ry="66"/>
+ <ellipse rx="58" ry="61"/>
+ <ellipse class="hidden" rx="52" ry="55"/>
+ <circle r="44"/><circle cx="4" cy="-3" r="36" class="fine"/>
+ <path d="M-44 -5L-41 -10H-26V1H-41L-44 5ZM-44 -5H-28L-26 -10M-28 -5V1"/>
+ <rect x="-18" y="-30" width="39" height="53" rx="6" class="fine"/>
+ <use href="#insert" transform="translate(1 -5) rotate(-90) scale(.91)"/>
+</g>
+</svg>

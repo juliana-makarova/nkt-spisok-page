@@ -1,0 +1,29 @@
+#odc-map{background:#112c47;color:white;scroll-margin-top:64px;overflow:hidden}
+#odc-map .shell{position:relative;max-width:1120px}
+#odc-map header{position:absolute;top:9%;left:46%;z-index:1;pointer-events:none}
+#odc-map small{font:500 13px Roboto,Arial,sans-serif;color:#61e5ec;text-transform:uppercase;letter-spacing:.13em}
+#odc-map h2{color:white;font-size:clamp(30px,3.8vw,52px);margin:12px 0;line-height:1.1}
+#odc-map p{color:#c6deef;font-size:16px;margin:0}
+.odc-view,.odc-drawing{position:relative}
+.odc-drawing img{display:block;width:100%;height:auto;mask-image:linear-gradient(to right,transparent,#000 8% 92%,transparent)}
+.odc-drawing button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
+.odc-drawing button:before{content:"";width:12px;height:12px;border-radius:50%;background:white;box-shadow:0 0 0 8px #23dbef44,0 0 0 9px #59faff,0 0 23px 7px #00dcff80;transition:transform .2s}
+.odc-drawing button[aria-expanded=true]:before{transform:scale(1.18);background:#51fcff}
+.odc-drawing button:focus-visible{outline:2px solid white}
+.odc-tip{position:absolute;z-index:2;left:clamp(140px,var(--x),100% - 140px);bottom:calc(100% - var(--y) + 28px);transform:translateX(-50%);width:280px;padding:18px 22px;background:#f4fbff;color:#173652;font:400 15px/1.4 Roboto,Arial,sans-serif;border-radius:10px;box-shadow:0 10px 32px #06193155}
+.odc-tip strong{display:block;font-size:21px;line-height:1.15;margin-bottom:7px}
+@media(prefers-reduced-motion:no-preference){.odc-tip{animation:odc-in .18s ease-out}@keyframes odc-in{from{opacity:0;translate:0 6px}}}
+@media(max-width:800px){
+#odc-map header{position:relative;left:auto;padding:35px 0 0}
+#odc-map .shell{width:100%}
+#odc-map header{margin:0 6%}
+.odc-view{padding-bottom:144px}
+.odc-drawing{width:145%;margin-left:-22.5%}
+.odc-drawing button:before{width:9px;height:9px}
+.odc-drawing button:nth-of-type(4){translate:0 9px}
+.odc-tip{bottom:16px;width:88%;left:50%;min-height:116px;padding:15px 18px}
+}
+@media(min-width:801px){
+.odc-tip{left:min(calc(var(--x) + 22px),100% - 280px);transform:none;bottom:calc(100% - var(--y) + 14px)}
+}
+.odc-drawing button[aria-expanded=true]:before{background:transparent;box-shadow:0 0 0 2px white,0 0 0 7px #23dbef44,0 0 0 8px #59faff,0 0 18px #00dcff}
