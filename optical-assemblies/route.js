@@ -42,14 +42,18 @@
     const raw=(55-root.getBoundingClientRect().top)/(root.offsetHeight-box.offsetHeight)*span-.35;
     const pos=Math.min(5,Math.max(0,raw));
     const fade=Math.min(1,Math.max(0,(raw-5.4)/.65));
-    box.style.setProperty('--expert',fade);
-    expert.inert=fade<.5;
-    nav.inert=fade>=.5;
+    // Finish fading the steps before revealing the portrait, in either direction.
+    const stepsOut=Math.min(1,fade*2);
+    const expertIn=Math.max(0,fade*2-1);
+    box.style.setProperty('--expert',stepsOut);
+    expert.style.setProperty('--expert',expertIn);
+    expert.inert=expertIn<.5;
+    nav.inert=stepsOut>=.5;
     const i=Math.round(pos);
     const d=pos-i;
     const f=Math.min(1,Math.max(0,(Math.abs(d)-.23)/.27));
     rail.style.transform='translateX('+(-(i+Math.sign(d)*f*f*(1.5-f))*100)+'%)';
-    board.style.opacity=(1-f*.95)*(1-fade);
+    board.style.opacity=(1-f*.95)*(1-stepsOut);
     board.style.transform='translateY('+f*23+'px)';
     if(i===index)return;
     index=i;
